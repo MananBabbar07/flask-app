@@ -1,24 +1,16 @@
-# Base image (OS)
-
+#this is a base image
 FROM python:3.9-slim
 
-# Working directory
-
+#making a directory inside the image
 WORKDIR /app
 
-# Copy src code to container
-
+#copy everything inside the folder to app inside the container
 COPY . .
 
-# Run the build commands
-
+#run the build command
 RUN pip install -r requirements.txt
 
-# expose port 80
-
-EXPOSE 80
-
-# serve the app / run the app (keep it running)
+expose 80
 
 CMD ["python","run.py"]
 
